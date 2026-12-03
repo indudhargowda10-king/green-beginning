@@ -24,8 +24,11 @@ export interface MotherCarePillar {
   id: string;
   badge: string;
   title: string;
+  shortLine: string;
   subtitle: string;
   reassuranceLine: string;
+  imageUrl?: string;
+  imageAlt?: string;
   highlights: string[];
   careReminder: string;
   iconName: "heart" | "sparkles" | "sun" | "baby";
@@ -79,11 +82,15 @@ export const MOTHER_CARE_PILLARS: MotherCarePillar[] = [
   {
     id: "mothers-recovery",
     badge: "For You, Mama",
-    title: "Mother’s Recovery & Gentle Rest",
+    title: "Mother’s Recovery & Rest",
+    shortLine: "Healing takes patience and warmth—let others carry the chores while you rest.",
     subtitle:
       "Your body just accomplished something extraordinary. Healing takes patience, warmth and unhurried rest.",
     reassuranceLine:
       "You do not have to bounce back in days—resting is an essential part of caring for your baby.",
+    imageUrl: "/images/postpartum-rest-corner.jpg",
+    imageAlt:
+      "Sunlit home rest corner with warm herbal tea, folded cotton cloths and a small green plant",
     highlights: [
       "Keep water, pillows, phone charger and prescribed discharge items within easy arm’s reach of your bed or chair.",
       "Accept help with household chores and limit tiring visitors during the first week home.",
@@ -96,8 +103,9 @@ export const MOTHER_CARE_PILLARS: MotherCarePillar[] = [
   },
   {
     id: "emotional-wellbeing",
-    badge: "Emotional Care",
-    title: "Emotional Wellbeing & Support",
+    badge: "Heart & Mind",
+    title: "Emotional Wellbeing",
+    shortLine: "Tears, joy and tiredness often share the same hour—give yourself gentle grace.",
     subtitle:
       "Tears, tender feelings and sudden overwhelm are common in the first days as hormones shift and sleep fragments.",
     reassuranceLine:
@@ -115,11 +123,15 @@ export const MOTHER_CARE_PILLARS: MotherCarePillar[] = [
   {
     id: "breastfeeding-support",
     badge: "Feeding Comfort",
-    title: "Breastfeeding & Feeding Support",
+    title: "Breastfeeding & Feeding",
+    shortLine: "A brand-new skill you and your baby learn together—slowly, one calm feed at a time.",
     subtitle:
       "Early feeding is a brand-new skill both you and your baby are learning together, one feed at a time.",
     reassuranceLine:
       "Calm positioning and early guidance make a world of difference—never hesitate to ask for hands-on help.",
+    imageUrl: "/images/feeding-comfort.jpg",
+    imageAlt:
+      "Mother seated comfortably in soft morning light gently cradling and feeding her swaddled newborn",
     highlights: [
       "Bring your baby up to chest height using supportive cushions or folded blankets so your back and shoulders stay relaxed.",
       "Notice early hunger cues like rooting, lip-smacking or bringing hands to mouth before crying begins.",
@@ -132,12 +144,16 @@ export const MOTHER_CARE_PILLARS: MotherCarePillar[] = [
   },
   {
     id: "newborn-bonding",
-    badge: "Bonding & Newborn Care",
-    title: "Newborn Care & Parent-Child Bonding",
+    badge: "Bonding & Care",
+    title: "Newborn Care & Bonding",
+    shortLine: "Your heartbeat, warm touch and familiar voice are your newborn’s safest place.",
     subtitle:
       "Your familiar voice, heartbeat and warm touch are your newborn’s safest place in the entire world.",
     reassuranceLine:
       "Simple everyday moments—holding, humming, gentle diaper changes—build lifelong trust.",
+    imageUrl: "/images/mother-baby-bonding.jpg",
+    imageAlt:
+      "Newborn baby's tiny fingers gently holding a mother's finger in soft morning sunlight",
     highlights: [
       "Enjoy unhurried skin-to-skin holding in a warm, calm room whenever convenient.",
       "Place your baby to sleep on a firm, flat mattress free of loose pillows, toys or heavy blankets.",
