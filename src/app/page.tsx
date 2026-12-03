@@ -11,7 +11,7 @@ import {
   Trees,
 } from "lucide-react";
 import { ALL_SEVEN_PAGES, type PageRouteItem } from "@/data/navigation";
-import { getServerSiteConfig } from "@/lib/config";
+import { getServerSiteConfig, withBasePath } from "@/lib/config";
 import { buildPageMetadata } from "@/lib/metadata";
 import { NappeeLogo } from "@/components/NappeeLogo";
 import { SeedToSaplingJourney } from "@/components/SeedToSaplingJourney";
@@ -97,7 +97,7 @@ export default function HomePage() {
               <div className="relative overflow-hidden rounded-[2rem] border border-sage-border bg-ivory-warm shadow-md">
                 <div className="relative aspect-[4/3] w-full sm:aspect-[5/4]">
                   <Image
-                    src="/images/hero-sapling.jpg"
+                    src={withBasePath("/images/hero-sapling.jpg")}
                     alt="Gentle hands cupping rich dark soil around a newly planted young green sapling in morning sunlight"
                     fill
                     priority

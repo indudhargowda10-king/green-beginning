@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { HospitalListing } from "@/data/hospitals";
 import { filterHospitals, validateHospitalEnquiry } from "@/lib/validation";
+import { withBasePath } from "@/lib/config";
 import { PreviewNotice } from "@/components/PreviewNotice";
 
 interface HospitalsClientProps {
@@ -217,7 +218,7 @@ export function HospitalsClient({
                     <div className="mt-3 flex items-center gap-3">
                       {hospital.logoApproved && hospital.logoUrl && (
                         <img
-                          src={hospital.logoUrl}
+                          src={withBasePath(hospital.logoUrl)}
                           alt={`${hospital.name} logo`}
                           className="h-12 w-12 rounded-xl border border-sage-border object-contain p-1"
                         />

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Calendar, CheckCircle2, MapPin, Sprout, Trees } from "lucide-react";
 import type { TreePlantationUpdate } from "@/data/tree-updates";
 import { filterTreeUpdates } from "@/lib/validation";
+import { withBasePath } from "@/lib/config";
 import { PreviewNotice } from "@/components/PreviewNotice";
 
 interface TreeJourneyClientProps {
@@ -162,7 +163,7 @@ export function TreeJourneyClient({ updates }: TreeJourneyClientProps) {
                   <div className="grid grid-cols-1 md:grid-cols-12">
                     <div className="relative aspect-[4/3] w-full md:col-span-5 md:aspect-auto md:min-h-[260px]">
                       <Image
-                        src={item.photoUrl}
+                        src={withBasePath(item.photoUrl)}
                         alt={item.photoAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, 40vw"

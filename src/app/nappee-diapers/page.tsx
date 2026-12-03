@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Package, Sparkles } from "lucide-react";
 import { NAPPEE_PRODUCT_INFO } from "@/data/nappee-product";
-import { getServerSiteConfig } from "@/lib/config";
+import { getServerSiteConfig, withBasePath } from "@/lib/config";
 import { buildPageMetadata } from "@/lib/metadata";
 import { NappeeLogo } from "@/components/NappeeLogo";
 import { PreviewNotice } from "@/components/PreviewNotice";
@@ -70,7 +70,7 @@ export default function NappeeDiapersPage() {
               <div className="overflow-hidden rounded-3xl border border-sage-border bg-white md:col-span-5">
                 <div className="relative aspect-square w-full">
                   <Image
-                    src={product.verifiedProductImage.url}
+                    src={withBasePath(product.verifiedProductImage.url)}
                     alt={product.verifiedProductImage.alt}
                     fill
                     className="object-contain p-4"

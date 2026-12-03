@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { withBasePath } from "@/lib/config";
 
 interface NappeeLogoProps {
   size?: "sm" | "md" | "lg";
@@ -24,7 +25,7 @@ export function NappeeLogo({
   size = "md",
   showAttribution = true,
   attributionTone = "dark",
-  logoPath = "/images/nappee-logo.jpg",
+  logoPath = withBasePath("/images/nappee-logo.jpg"),
 }: NappeeLogoProps) {
   const [hasError, setHasError] = useState(false);
 

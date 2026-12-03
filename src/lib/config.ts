@@ -9,6 +9,23 @@ export interface SiteIntegrationStatus {
   nappeeLogoPath: string;
 }
 
+export function withBasePath(assetPath: string): string {
+  if (!assetPath) return assetPath;
+  if (
+    assetPath.startsWith("http://") ||
+    assetPath.startsWith("https://") ||
+    assetPath.startsWith("data:")
+  ) {
+    return assetPath;
+  }
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim() || "";
+  if (!basePath || assetPath.startsWith(`${basePath}/`)) {
+    return assetPath;
+  }
+  const normalized = assetPath.startsWith("/") ? assetPath : `/${assetPath}`;
+  return `${basePath}${normalized}`;
+}
+
 /**
  * Server-safe configuration flags.
  * Live endpoints default to unconfigured so preview deployments never fabricate

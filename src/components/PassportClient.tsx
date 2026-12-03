@@ -20,6 +20,7 @@ import {
   type PassportStatus,
 } from "@/data/passport";
 import { validatePassportCode } from "@/lib/validation";
+import { withBasePath } from "@/lib/config";
 import { PreviewNotice } from "@/components/PreviewNotice";
 
 interface PassportClientProps {
@@ -438,7 +439,7 @@ function PassportRecordCard({ record }: { record: PassportRecord }) {
                 >
                   <div className="relative aspect-[4/3] w-full">
                     <Image
-                      src={photo.url}
+                      src={withBasePath(photo.url)}
                       alt={photo.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, 50vw"
