@@ -1,6 +1,12 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { getPublishedParentTopics } from "../src/data/parents-guide.ts";
+import {
+  EARLY_MILESTONES,
+  INTERACTIVE_PARENT_CHECKLIST,
+  MOTHER_CARE_PILLARS,
+  PAEDIATRICIAN_QUESTIONS,
+  getPublishedParentTopics,
+} from "../src/data/parents-guide.ts";
 import {
   filterPublishedHospitals,
   getPublishedHospitals,
@@ -18,7 +24,11 @@ import {
 describe("Approval & publishing gates", () => {
   it("keeps unapproved medical instructions unpublished in Parents Guide", () => {
     const published = getPublishedParentTopics();
-    assert.ok(published.length > 0);
+    assert.ok(published.length >= 6);
+    assert.ok(MOTHER_CARE_PILLARS.length === 4);
+    assert.ok(EARLY_MILESTONES.length === 3);
+    assert.ok(INTERACTIVE_PARENT_CHECKLIST.length >= 6);
+    assert.ok(PAEDIATRICIAN_QUESTIONS.length >= 6);
     for (const topic of published) {
       assert.equal(topic.reviewStatus, "approved");
       assert.notEqual(topic.id, "unapproved-clinical-protocol-draft");
