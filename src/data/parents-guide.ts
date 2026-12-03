@@ -1,440 +1,294 @@
 export type GuideReviewStatus = "approved" | "pending_review";
 
-export type ParentGuideCategory =
-  | "Mother’s Recovery & Wellbeing"
-  | "Breastfeeding & Feeding Support"
-  | "Preparing to Go Home"
-  | "Everyday Newborn Care"
-  | "Questions for Your Hospital Team";
-
 export interface ParentGuideTopic {
   id: string;
   title: string;
-  category: ParentGuideCategory;
+  category:
+    | "Preparing to Bring Baby Home"
+    | "Understanding Your Newborn"
+    | "Essential Newborn Care"
+    | "Your Baby’s First Check-ups"
+    | "When to Seek Medical Help";
   summary: string;
   checklist: string[];
-  hospitalNote?: string;
   reviewStatus: GuideReviewStatus;
-  approvedBy?: string;
-  reviewedAt?: string;
   isMedicalInstruction: boolean;
 }
 
-export interface MotherCarePillar {
+export const PARENTS_GUIDE_SECTIONS = [
+  { id: "preparing-home", number: "01", title: "Preparing to Bring Baby Home" },
+  { id: "understanding-newborn", number: "02", title: "Understanding Your Newborn" },
+  { id: "essential-care", number: "03", title: "Essential Newborn Care" },
+  { id: "first-checkups", number: "04", title: "Your Baby’s First Check-ups" },
+  { id: "seek-help", number: "05", title: "When to Seek Medical Help" },
+] as const;
+
+export interface PreparingChecklistGroup {
   id: string;
-  badge: string;
-  title: string;
-  shortLine: string;
-  subtitle: string;
-  reassuranceLine: string;
-  imageUrl?: string;
-  imageAlt?: string;
-  highlights: string[];
-  careReminder: string;
-  iconName: "heart" | "sparkles" | "sun" | "baby";
+  heading: string;
+  items: { id: string; text: string }[];
 }
 
-export interface EarlyMilestoneStage {
-  id: string;
-  timeframe: string;
-  title: string;
-  emotionalNote: string;
-  momentsToNotice: string[];
-  practicalFocus: string[];
-}
-
-export interface InteractiveChecklistItem {
-  id: string;
-  group: "Going Home" | "Mother’s Comfort" | "Baby’s First Week";
-  label: string;
-}
-
-export interface PaediatricianQuestionItem {
-  id: string;
-  topic: "Newborn Care" | "Feeding & Growth" | "Mother’s Recovery" | "Follow-Up";
-  question: string;
-}
-
-export const QUICK_COMFORT_TIPS = [
+export const PREPARING_HOME_CHECKLIST: PreparingChecklistGroup[] = [
   {
-    title: "Sip Water Every Feed",
-    detail:
-      "Keep a large water bottle and light nourishing snacks right beside where you nurse or feed your baby.",
+    id: "before-leaving-hospital",
+    heading: "Before leaving the hospital",
+    items: [
+      {
+        id: "hosp-discharge-records",
+        text: "Keep the discharge summary, prescriptions and baby’s health/vaccination record safely together.",
+      },
+      {
+        id: "hosp-followup-contact",
+        text: "Confirm your baby’s first follow-up appointment and save the hospital’s contact number.",
+      },
+      {
+        id: "hosp-feeding-cord",
+        text: "Ask your nurse or doctor to explain feeding guidance, cord care and any special instructions for your baby.",
+      },
+      {
+        id: "hosp-whom-contact",
+        text: "Ask whom to contact if you have a concern after returning home.",
+      },
+    ],
   },
   {
-    title: "Rest When Help Arrives",
-    detail:
-      "Let trusted family or friends handle meals, laundry and visitors so your energy goes toward resting and bonding.",
-  },
-  {
-    title: "Skin-to-Skin Calm",
-    detail:
-      "Holding your baby against your chest helps soothe both of you and supports warm early bonding.",
-  },
-  {
-    title: "Ask Your Care Team First",
-    detail:
-      "When unsure about a symptom or routine, save the question for your nurse, obstetrician or paediatrician instead of worrying alone.",
+    id: "prepare-at-home",
+    heading: "Prepare at home",
+    items: [
+      {
+        id: "home-clean-space",
+        text: "Set up a clean, smoke-free and comfortable space for your baby.",
+      },
+      {
+        id: "home-sleep-surface",
+        text: "Prepare a firm, flat and separate sleep surface for the baby.",
+      },
+      {
+        id: "home-clothes-supplies",
+        text: "Keep clean clothes and basic care supplies ready.",
+      },
+      {
+        id: "home-visitors-hands",
+        text: "Ask family members and visitors to wash their hands before holding the baby and avoid visits when unwell.",
+      },
+    ],
   },
 ];
 
-export const MOTHER_CARE_PILLARS: MotherCarePillar[] = [
+export interface NewbornCueItem {
+  id: string;
+  label: string;
+  description: string;
+  iconName: "utensils" | "heart" | "moon";
+}
+
+export const UNDERSTANDING_NEWBORN_CUES: NewbornCueItem[] = [
   {
-    id: "mothers-recovery",
-    badge: "For You, Mama",
-    title: "Mother’s Recovery & Rest",
-    shortLine: "Healing takes patience and warmth—let others carry the chores while you rest.",
-    subtitle:
-      "Your body just accomplished something extraordinary. Healing takes patience, warmth and unhurried rest.",
-    reassuranceLine:
-      "You do not have to bounce back in days—resting is an essential part of caring for your baby.",
-    imageUrl: "/images/postpartum-rest-corner.jpg",
-    imageAlt:
-      "Sunlit home rest corner with warm herbal tea, folded cotton cloths and a small green plant",
-    highlights: [
-      "Keep water, pillows, phone charger and prescribed discharge items within easy arm’s reach of your bed or chair.",
-      "Accept help with household chores and limit tiring visitors during the first week home.",
-      "Move gently as advised by your maternity team, especially after stitches or a C-section.",
-      "Keep your postnatal follow-up visit and follow only the recovery medicines written on your hospital discharge card.",
-    ],
-    careReminder:
-      "Contact your obstetrician or maternity ward promptly if you notice fever, heavy bleeding, worsening pain, or anything that feels concerning.",
+    id: "cue-hunger",
+    label: "Hunger",
+    description:
+      "stirring, bringing hands to the mouth, turning towards the breast or making sucking movements.",
+    iconName: "utensils",
+  },
+  {
+    id: "cue-comfort",
+    label: "Need for comfort",
+    description:
+      "crying, unsettled movements or wanting to be held close.",
     iconName: "heart",
   },
   {
-    id: "emotional-wellbeing",
-    badge: "Heart & Mind",
-    title: "Emotional Wellbeing",
-    shortLine: "Tears, joy and tiredness often share the same hour—give yourself gentle grace.",
-    subtitle:
-      "Tears, tender feelings and sudden overwhelm are common in the first days as hormones shift and sleep fragments.",
-    reassuranceLine:
-      "Feeling deeply emotional does not mean you are failing—it means you are human and navigating a huge life transition.",
-    highlights: [
-      "Give yourself permission to say “Not today, thank you” to social visits when you feel tired.",
-      "Take two slow, quiet minutes by a sunlit window whenever someone else can hold or watch your sleeping baby.",
-      "Share honestly with your partner or a trusted family member how you are feeling each evening.",
-      "Celebrate tiny wins: a peaceful feed, a warm shower, or simply making it calmly through the day.",
-    ],
-    careReminder:
-      "If sadness, anxiety or hopelessness lasts beyond two weeks or feels heavy, please speak openly with your doctor or hospital care team—caring help is always available.",
-    iconName: "sun",
+    id: "cue-rest",
+    label: "Need for rest",
+    description:
+      "looking away, yawning or becoming less responsive to interaction.",
+    iconName: "moon",
   },
+];
+
+export const UNDERSTANDING_NEWBORN_REMEMBER = [
+  "Crying is one way babies communicate. Respond calmly and check common needs such as feeding, comfort, temperature and rest.",
+  "Never shake a baby. If you feel overwhelmed, place your baby safely on their back in the cot and ask a trusted adult for help.",
+];
+
+export interface EssentialCareCard {
+  id: string;
+  title: "Feeding" | "Safe sleep" | "Gentle hygiene" | "Bonding";
+  imageUrl: string;
+  imageAlt: string;
+  points: string[];
+}
+
+export const ESSENTIAL_NEWBORN_CARE_CARDS: EssentialCareCard[] = [
   {
-    id: "breastfeeding-support",
-    badge: "Feeding Comfort",
-    title: "Breastfeeding & Feeding",
-    shortLine: "A brand-new skill you and your baby learn together—slowly, one calm feed at a time.",
-    subtitle:
-      "Early feeding is a brand-new skill both you and your baby are learning together, one feed at a time.",
-    reassuranceLine:
-      "Calm positioning and early guidance make a world of difference—never hesitate to ask for hands-on help.",
+    id: "care-feeding",
+    title: "Feeding",
     imageUrl: "/images/feeding-comfort.jpg",
     imageAlt:
-      "Mother seated comfortably in soft morning light gently cradling and feeding her swaddled newborn",
-    highlights: [
-      "Bring your baby up to chest height using supportive cushions or folded blankets so your back and shoulders stay relaxed.",
-      "Notice early hunger cues like rooting, lip-smacking or bringing hands to mouth before crying begins.",
-      "Keep warm water and a soft cloth nearby at your favourite feeding spot.",
-      "Ask your hospital nurse or lactation consultant to observe a feed before discharge if latching feels uncomfortable.",
+      "Mother seated calmly in soft morning window light holding and feeding her swaddled newborn",
+    points: [
+      "Breast milk is recommended as the sole source of nutrition for most babies during the first six months. Seek support from your maternity team if feeding is difficult.",
+      "Feed responsively and follow your clinician’s advice, especially if your baby was born early, has a low birth weight or needs a special feeding plan.",
+      "Do not give water, honey or other foods to a young infant unless a qualified clinician specifically advises it.",
     ],
-    careReminder:
-      "Reach out to your hospital lactation support or paediatrician if feeding feels persistently painful or if you are worried about wet diaper counts.",
-    iconName: "sparkles",
   },
   {
-    id: "newborn-bonding",
-    badge: "Bonding & Care",
-    title: "Newborn Care & Bonding",
-    shortLine: "Your heartbeat, warm touch and familiar voice are your newborn’s safest place.",
-    subtitle:
-      "Your familiar voice, heartbeat and warm touch are your newborn’s safest place in the entire world.",
-    reassuranceLine:
-      "Simple everyday moments—holding, humming, gentle diaper changes—build lifelong trust.",
+    id: "care-safe-sleep",
+    title: "Safe sleep",
+    imageUrl: "/images/safe-sleep-crib.jpg",
+    imageAlt:
+      "Clean wooden newborn bassinet with a firm flat mattress and smooth ivory fitted sheet, free of pillows or loose objects",
+    points: [
+      "Place your baby on their back for every sleep.",
+      "Use a firm, flat, level sleep surface with a fitted sheet.",
+      "Keep pillows, loose blankets, soft toys and other soft objects out of the baby’s sleep space.",
+      "Keep the baby’s sleep area close to you, but on a separate surface.",
+    ],
+  },
+  {
+    id: "care-gentle-hygiene",
+    title: "Gentle hygiene",
+    imageUrl: "/images/gentle-hygiene.jpg",
+    imageAlt:
+      "Clean hands holding a soft folded cream cotton cloth beside a bowl of warm water",
+    points: [
+      "Wash your hands before handling your baby.",
+      "Keep the umbilical cord stump clean and dry and follow the hospital’s instructions.",
+      "Handle your baby gently and use only products or medicines recommended by your care team.",
+    ],
+  },
+  {
+    id: "care-bonding",
+    title: "Bonding",
     imageUrl: "/images/mother-baby-bonding.jpg",
     imageAlt:
-      "Newborn baby's tiny fingers gently holding a mother's finger in soft morning sunlight",
-    highlights: [
-      "Enjoy unhurried skin-to-skin holding in a warm, calm room whenever convenient.",
-      "Place your baby to sleep on a firm, flat mattress free of loose pillows, toys or heavy blankets.",
-      "Talk, hum or sing softly during diaper changes so your baby recognizes your soothing rhythm.",
-      "Keep the umbilical cord area clean and dry, following your hospital’s exact bathing instructions.",
-    ],
-    careReminder:
-      "Always follow the safe sleep and newborn care guidance reviewed with you by your attending paediatrician.",
-    iconName: "baby",
-  },
-];
-
-export const EARLY_MILESTONES: EarlyMilestoneStage[] = [
-  {
-    id: "first-days",
-    timeframe: "Days 1–3 · Hospital & Going Home",
-    title: "First Hellos & Safe Transition Home",
-    emotionalNote:
-      "A quiet, joyful beginning—learning your baby’s little stretches, yawns and soothing voice responses.",
-    momentsToNotice: [
-      "First calm skin-to-skin cuddles and your baby turning toward your familiar voice",
-      "Tiny fingers curling tightly around yours during quiet awake moments",
-      "Receiving your Green Baby Passport card as a living tribute to your baby’s birth",
-    ],
-    practicalFocus: [
-      "Collect your hospital discharge summary, immunization record and follow-up date",
-      "Ask your nurse any lingering questions about feeding, cord care or recovery",
-      "Set up a quiet, sunlit corner at home for feeding and resting",
-    ],
-  },
-  {
-    id: "first-week",
-    timeframe: "Days 4–10 · Settling Into Home Rhythms",
-    title: "Finding Your Calm Home Rhythm",
-    emotionalNote:
-      "Things start feeling gentler as you recognize early hunger cues and settle into slower daily rhythms.",
-    momentsToNotice: [
-      "Longer moments of calm eye contact when your baby is held close",
-      "Recognising sleepy vs. hungry cues with growing confidence",
-      "Feeling supported by loved ones sharing meals and home care",
-    ],
-    practicalFocus: [
-      "Attend your baby’s scheduled first-week newborn check-up",
-      "Keep a hydrated, comfortable feeding and diaper-changing station within one-hand reach",
-      "Check in on your own rest, stitches/healing and emotional wellbeing",
-    ],
-  },
-  {
-    id: "first-month",
-    timeframe: "Weeks 2–4 · Growing Roots Together",
-    title: "Growing Roots & Confidence Together",
-    emotionalNote:
-      "Just like your baby’s newly planted sapling, quiet roots are taking hold—you are growing together every day.",
-    momentsToNotice: [
-      "Steadier head-turning toward light, voices and gentle family sounds",
-      "First brief tummy-time moments on your chest or a clean mat when awake",
-      "Checking your Green Baby Passport to follow your baby’s tree status",
-    ],
-    practicalFocus: [
-      "Bring your saved Paediatrician Questions list to your 1-month wellness visit",
-      "Keep immunization dates and weight checks recorded safely in one folder",
-      "Step outside briefly for fresh morning air when both you and baby feel ready",
+      "Newborn baby's tiny fingers gently holding a mother's finger in warm morning light",
+    points: [
+      "Talk, sing and smile gently when your baby is alert.",
+      "Hold your baby safely and respond to their cues.",
+      "Try short periods of supervised tummy time while your baby is awake. Always place baby on their back for sleep.",
     ],
   },
 ];
 
-export const INTERACTIVE_PARENT_CHECKLIST: InteractiveChecklistItem[] = [
+export const FIRST_CHECKUPS_KEEP_TRACK = [
+  "Attend the follow-up visits advised by your hospital or paediatrician.",
+  "Follow the current Government of India immunisation schedule recommended by your healthcare provider.",
+  "Carry your baby’s health record to appointments and keep it updated.",
+  "Ask your care team when the next visit is due and whom to contact between visits.",
+];
+
+export const FIRST_CHECKUPS_QUESTIONS = [
   {
-    id: "chk-discharge-papers",
-    group: "Going Home",
-    label: "Discharge summary, vaccination card and follow-up date packed in one folder",
+    id: "q-weight",
+    text: "Is my baby feeding and gaining weight as expected?",
   },
   {
-    id: "chk-passport-card",
-    group: "Going Home",
-    label: "Green Baby Passport access code or QR card saved safely",
+    id: "q-changes",
+    text: "What changes in behaviour, temperature or feeding should concern us?",
   },
   {
-    id: "chk-cotton-outfit",
-    group: "Going Home",
-    label: "Soft, breathable cotton layers ready for baby’s ride home",
+    id: "q-next-visit",
+    text: "When is the next check-up and vaccination due?",
   },
   {
-    id: "chk-water-snacks",
-    group: "Mother’s Comfort",
-    label: "Water bottle, nourishing snacks and supportive pillows placed beside my feeding chair",
-  },
-  {
-    id: "chk-helpline-saved",
-    group: "Mother’s Comfort",
-    label: "Hospital maternity helpline and paediatric clinic numbers saved on my phone",
-  },
-  {
-    id: "chk-rest-boundary",
-    group: "Mother’s Comfort",
-    label: "Family helper lined up for meals/chores so I can rest between feeds",
-  },
-  {
-    id: "chk-changing-basket",
-    group: "Baby’s First Week",
-    label: "One-handed changing basket stocked (diapers, soft cloths, mat, covered bin)",
-  },
-  {
-    id: "chk-firm-sleep-space",
-    group: "Baby’s First Week",
-    label: "Firm, flat baby sleep space cleared of loose pillows and heavy blankets",
+    id: "q-additional",
+    text: "Does my baby need any additional follow-up?",
   },
 ];
 
-export const PAEDIATRICIAN_QUESTIONS: PaediatricianQuestionItem[] = [
+export const SEEK_MEDICAL_HELP_SIGNS = [
+  "Has difficulty breathing, severe chest movement while breathing, or looks blue, grey or unusually pale.",
+  "Cannot feed, is feeding poorly, is unusually sleepy or is difficult to wake.",
+  "Has a seizure or convulsion.",
+  "Has a fever, feels unusually cold, or has a sudden concerning change in condition.",
+  "Develops yellowing in the first 24 hours after birth, or yellow palms or soles.",
+];
+
+export const SEEK_MEDICAL_HELP_IMPORTANT =
+  "Newborns can become unwell quickly. If you are worried, contact your paediatrician or go to the nearest appropriate medical facility. Follow the emergency instructions given by your hospital.";
+
+export const MEDICAL_DISCLAIMER =
+  "This guide provides general educational information and does not replace advice, diagnosis or treatment from your baby’s doctor or maternity-care team. Always follow the instructions given by your healthcare professionals. In an emergency, seek medical care immediately.";
+
+export const CLINICAL_REVIEW_REFERENCES = [
   {
-    id: "pq-feeding-cues",
-    topic: "Feeding & Growth",
-    question:
-      "How many wet and dirty diapers should we expect each day this week as a reassuring sign of good feeding?",
+    title: "World Health Organization — Essential newborn care",
+    url: "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care",
   },
   {
-    id: "pq-latch-support",
-    topic: "Feeding & Growth",
-    question:
-      "Who can we contact at the hospital if we need hands-on breastfeeding or latching support after going home?",
+    title: "World Health Organization — Newborns: improving survival and well-being",
+    url: "https://www.who.int/news-room/fact-sheets/detail/newborns-reducing-mortality",
   },
   {
-    id: "pq-umbilical-bath",
-    topic: "Newborn Care",
-    question:
-      "How should we care for the umbilical cord stump and sponge-bathe until it falls off naturally?",
-  },
-  {
-    id: "pq-warning-signs",
-    topic: "Newborn Care",
-    question:
-      "Which specific signs in temperature, breathing, skin colour or alertness mean we should call the clinic immediately?",
-  },
-  {
-    id: "pq-mother-healing",
-    topic: "Mother’s Recovery",
-    question:
-      "What recovery milestones should I expect this week, and when is my postnatal follow-up visit?",
-  },
-  {
-    id: "pq-postpartum-support",
-    topic: "Mother’s Recovery",
-    question:
-      "Who can I reach out to if I experience persistent sadness, anxiety or emotional overwhelm after discharge?",
-  },
-  {
-    id: "pq-vaccines-visit",
-    topic: "Follow-Up",
-    question:
-      "When is our baby’s next routine check-up and immunization appointment, and what should we bring?",
-  },
-  {
-    id: "pq-green-passport",
-    topic: "Follow-Up",
-    question:
-      "Where can we find our Green Baby Passport link or code once our baby’s tree record is issued?",
+    title: "Government of India, National Health Mission — Newborn care guidance",
+    url: "https://nhm.gov.in/images/pdf/programmes/maternal-health/guidelines/Revised_CEmONC_curriculum_2024-Part_2.pdf",
   },
 ];
 
 /**
  * Only items with reviewStatus === "approved" are published publicly.
- * Unapproved medical instructions remain unpublished until signed off by a
- * participating hospital's clinical team.
+ * Unapproved medical instructions remain unpublished until signed off in writing
+ * by a qualified paediatrician.
  */
 export const PARENT_GUIDE_TOPICS: ParentGuideTopic[] = [
   {
-    id: "going-home-bag",
-    title: "Discharge Day & Preparing to Go Home",
-    category: "Preparing to Go Home",
+    id: "preparing-home",
+    title: "01. Preparing to Bring Baby Home",
+    category: "Preparing to Bring Baby Home",
     summary:
-      "Simple practical reminders for a calm transition from the maternity ward to your home.",
-    checklist: [
-      "Keep your discharge summary, vaccination schedule and Green Baby Passport card together in one folder.",
-      "Dress your baby in breathable cotton layers suited to the weather during the ride home.",
-      "Confirm your first follow-up appointment date and emergency contact number before leaving the ward.",
-      "Set up a quiet, well-ventilated changing and sleeping corner at home ahead of arrival.",
-    ],
-    hospitalNote:
-      "Ask your nurse to walk you through any hospital-specific discharge papers before departure.",
+      "Coming home with your baby is a special moment. A few simple preparations can help your family feel more comfortable and ready.",
+    checklist: PREPARING_HOME_CHECKLIST.flatMap((g) => g.items.map((i) => i.text)),
     reviewStatus: "approved",
-    approvedBy: "Editorial & Hospital Onboarding Checklist",
-    reviewedAt: "2026-10-01",
     isMedicalInstruction: false,
   },
   {
-    id: "mothers-recovery-wellbeing",
-    title: "Mother’s Postpartum Rest & Emotional Care",
-    category: "Mother’s Recovery & Wellbeing",
+    id: "understanding-newborn",
+    title: "02. Understanding Your Newborn",
+    category: "Understanding Your Newborn",
     summary:
-      "Warm, realistic reminders so your healing, hydration and emotional comfort stay protected too.",
-    checklist: [
-      "Keep water, pillows and light meals within reach wherever you rest or feed your baby.",
-      "Accept practical help with housework and pause exhausting visitors during the first week.",
-      "Share openly with trusted family or your doctor if early tearfulness lingers beyond two weeks.",
-      "Follow only the medicines and wound-care steps listed on your hospital discharge card.",
-    ],
-    hospitalNote:
-      "Contact your obstetrician promptly if you notice fever, heavy bleeding or worsening pain.",
+      "Newborns communicate through small cues. With time, you will become more familiar with your baby’s signals.",
+    checklist: UNDERSTANDING_NEWBORN_REMEMBER,
     reviewStatus: "approved",
-    approvedBy: "Editorial Mother Support Guide",
-    reviewedAt: "2026-12-03",
     isMedicalInstruction: false,
   },
   {
-    id: "breastfeeding-comfort-setup",
-    title: "Breastfeeding Comfort & Early Feeding Rhythm",
-    category: "Breastfeeding & Feeding Support",
+    id: "essential-care",
+    title: "03. Essential Newborn Care",
+    category: "Essential Newborn Care",
     summary:
-      "Practical positioning and comfort cues while you and your baby learn feeding together.",
-    checklist: [
-      "Use supportive pillows or folded blankets to bring your baby gently to chest height.",
-      "Watch for calm early hunger cues such as rooting or bringing hands toward the mouth.",
-      "Enjoy skin-to-skin warmth before and after feeds when comfortable.",
-      "Ask your maternity nurse or lactation advisor for support early if latching feels sore.",
-    ],
+      "Simple, gentle care helps protect your baby and supports a close bond between you.",
+    checklist: ESSENTIAL_NEWBORN_CARE_CARDS.flatMap((c) => c.points),
     reviewStatus: "approved",
-    approvedBy: "Editorial Parent Support Guide",
-    reviewedAt: "2026-12-03",
     isMedicalInstruction: false,
   },
   {
-    id: "home-changing-station",
-    title: "Setting Up a Calm Home Changing Corner",
-    category: "Preparing to Go Home",
+    id: "first-checkups",
+    title: "04. Your Baby’s First Check-ups",
+    category: "Your Baby’s First Check-ups",
     summary:
-      "Keep everything within one-handed reach so early-morning and late-night changes stay stress-free.",
-    checklist: [
-      "Place clean diapers, soft cotton cloths or gentle wipes, and a clean changing mat on a flat, waist-high or floor-safe surface.",
-      "Keep a covered bin lined with a bag nearby for wrapped used diapers.",
-      "Never leave your baby unattended on an elevated surface — keep one hand gently on your baby at all times.",
-      "Wash or sanitize your hands before and after each change.",
-    ],
+      "Regular check-ups help your care team follow your baby’s feeding, growth, health and development.",
+    checklist: FIRST_CHECKUPS_KEEP_TRACK,
     reviewStatus: "approved",
-    approvedBy: "Editorial Parent Support Guide",
-    reviewedAt: "2026-10-01",
     isMedicalInstruction: false,
   },
   {
-    id: "everyday-comfort-rhythms",
-    title: "Everyday Newborn Comfort & Hygiene Basics",
-    category: "Everyday Newborn Care",
+    id: "seek-help",
+    title: "05. When to Seek Medical Help",
+    category: "When to Seek Medical Help",
     summary:
-      "Gentle daily care habits that help parents settle into a steady rhythm during the first weeks.",
-    checklist: [
-      "Check your baby’s diaper every 2–3 hours, or promptly after feeding and bowel movements.",
-      "Pat the diaper area dry gently with a clean soft cloth instead of rubbing delicate skin.",
-      "Allow a few minutes of diaper-free air time on a clean towel in a warm room when convenient.",
-      "Keep fragrances, strong detergents and loose bedding away from your baby’s sleeping area.",
-    ],
+      "Trust your instincts. If your baby seems seriously unwell, do not wait for an online response. Seek urgent medical care.",
+    checklist: SEEK_MEDICAL_HELP_SIGNS,
     reviewStatus: "approved",
-    approvedBy: "Editorial Parent Support Guide",
-    reviewedAt: "2026-10-01",
-    isMedicalInstruction: false,
-  },
-  {
-    id: "questions-for-team",
-    title: "Questions to Ask Your Hospital Team Before Leaving",
-    category: "Questions for Your Hospital Team",
-    summary:
-      "Keep this list handy during doctor and nurse rounds so nothing slips your mind when you are tired.",
-    checklist: [
-      "Which signs in feeding, wet diapers or temperature mean we should call the clinic right away?",
-      "Who is our 24-hour contact person or helpline after discharge?",
-      "When is our baby’s next routine check-up and immunization visit?",
-      "How should we care for the umbilical cord stump and sponge-bathe until it heals?",
-      "Where can we find our Green Baby Passport code or link once our tree record is issued?",
-    ],
-    hospitalNote:
-      "Always follow the written instructions provided by your attending paediatrician or obstetrician.",
-    reviewStatus: "approved",
-    approvedBy: "Hospital Communication Checklist",
-    reviewedAt: "2026-10-01",
     isMedicalInstruction: false,
   },
   {
     id: "unapproved-clinical-protocol-draft",
     title: "Clinical Fever & Medication Dosing Protocol (Draft)",
-    category: "Everyday Newborn Care",
-    summary: "Draft medical guidance awaiting formal hospital paediatric board review.",
-    checklist: ["Pending clinical sign-off — must remain unpublished."],
+    category: "When to Seek Medical Help",
+    summary: "Draft medical guidance awaiting formal paediatrician written review.",
+    checklist: ["Pending written clinical sign-off — must remain unpublished."],
     reviewStatus: "pending_review",
     isMedicalInstruction: true,
   },
@@ -442,7 +296,7 @@ export const PARENT_GUIDE_TOPICS: ParentGuideTopic[] = [
 
 export interface HospitalClinicalGuidanceSlot {
   published: boolean;
-  hospitalName?: string;
+  reviewerName?: string;
   reviewedAt?: string;
   sections: {
     heading: string;
@@ -451,9 +305,8 @@ export interface HospitalClinicalGuidanceSlot {
 }
 
 /**
- * Dedicated slot for hospital-approved medical/clinical instructions.
- * Remains unpublished (`published: false`) until a participating hospital supplies
- * signed-off guidance.
+ * Remains unpublished (`published: false`) until written paediatrician
+ * approval is obtained.
  */
 export const HOSPITAL_APPROVED_CLINICAL_GUIDANCE: HospitalClinicalGuidanceSlot = {
   published: false,

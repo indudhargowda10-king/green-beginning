@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
+  BookOpen,
   Home,
   Hospital,
   Menu,
@@ -165,56 +166,72 @@ export function SiteHeader() {
         )}
       </header>
 
-      {/* One-handed Mobile Thumb Navigation Bar (Home, Passport, Hospitals, Menu) */}
+      {/* One-handed Mobile Thumb Navigation Bar (Home, Parents Guide, Passport, Hospitals, Menu) */}
       <nav
         aria-label="Quick mobile navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-sage-border bg-ivory/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-md md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-sage-border bg-ivory/95 px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-md md:hidden"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
+        <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-xs font-medium ${
+            aria-current={isActive("/") ? "page" : undefined}
+            className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-[11px] font-medium ${
               isActive("/")
                 ? "bg-sage-light font-semibold text-forest"
                 : "text-earth"
             }`}
           >
-            <Home className="mb-0.5 h-5 w-5" aria-hidden="true" />
+            <Home className="mb-0.5 h-4 w-4" aria-hidden="true" />
             <span>Home</span>
+          </Link>
+          <Link
+            href="/parents-guide"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-current={isActive("/parents-guide") ? "page" : undefined}
+            className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-[11px] font-medium ${
+              isActive("/parents-guide")
+                ? "bg-forest font-semibold text-ivory"
+                : "text-earth"
+            }`}
+          >
+            <BookOpen className="mb-0.5 h-4 w-4" aria-hidden="true" />
+            <span>Guide</span>
           </Link>
           <Link
             href="/passport"
             onClick={() => setMobileMenuOpen(false)}
-            className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-xs font-medium ${
+            aria-current={isActive("/passport") ? "page" : undefined}
+            className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-[11px] font-medium ${
               isActive("/passport")
                 ? "bg-forest font-semibold text-ivory"
                 : "text-forest font-semibold"
             }`}
           >
-            <ShieldCheck className="mb-0.5 h-5 w-5" aria-hidden="true" />
+            <ShieldCheck className="mb-0.5 h-4 w-4" aria-hidden="true" />
             <span>Passport</span>
           </Link>
           <Link
             href="/hospitals"
             onClick={() => setMobileMenuOpen(false)}
-            className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-xs font-medium ${
+            aria-current={isActive("/hospitals") ? "page" : undefined}
+            className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-[11px] font-medium ${
               isActive("/hospitals")
                 ? "bg-sage-light font-semibold text-forest"
                 : "text-earth"
             }`}
           >
-            <Hospital className="mb-0.5 h-5 w-5" aria-hidden="true" />
+            <Hospital className="mb-0.5 h-4 w-4" aria-hidden="true" />
             <span>Hospitals</span>
           </Link>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            className="flex min-h-[48px] flex-col items-center justify-center rounded-xl text-xs font-medium text-earth"
+            className="flex min-h-[48px] flex-col items-center justify-center rounded-xl text-[11px] font-medium text-earth"
           >
-            <Menu className="mb-0.5 h-5 w-5" aria-hidden="true" />
-            <span>All Pages</span>
+            <Menu className="mb-0.5 h-4 w-4" aria-hidden="true" />
+            <span>All</span>
           </button>
         </div>
       </nav>
