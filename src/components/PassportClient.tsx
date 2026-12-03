@@ -70,8 +70,16 @@ export function PassportClient({
 
   // Automatically trigger live lookup when arriving via QR link (?code=... or /passport/[code])
   useEffect(() => {
-    if (!initialCode || !isBackendConfigured) return;
-    void lookupLiveCode(initialCode);
+    const queryCode =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("code") || ""
+        : "";
+    const resolvedCode = initialCode || queryCode;
+    if (resolvedCode && !initialCode) {
+      setCodeInput(resolvedCode);
+    }
+    if (!resolvedCode || !isBackendConfigured) return;
+    void lookupLiveCode(resolvedCode);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialCode, isBackendConfigured]);
 

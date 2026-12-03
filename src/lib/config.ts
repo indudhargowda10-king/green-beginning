@@ -25,6 +25,11 @@ export function getServerSiteConfig(): SiteIntegrationStatus {
         ? false
         : !isProduction;
 
+  const basePath =
+    process.env.GITHUB_PAGES === "true"
+      ? "/green-beginning"
+      : process.env.NEXT_PUBLIC_BASE_PATH?.trim() || "";
+
   return {
     showSampleData,
     isPassportBackendConfigured: Boolean(
@@ -41,6 +46,6 @@ export function getServerSiteConfig(): SiteIntegrationStatus {
     contactUrl: process.env.NEXT_PUBLIC_CONTACT_URL?.trim() || "",
     privacyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL?.trim() || "",
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
-    nappeeLogoPath: "/images/nappee-logo.jpg",
+    nappeeLogoPath: `${basePath}/images/nappee-logo.jpg`,
   };
 }

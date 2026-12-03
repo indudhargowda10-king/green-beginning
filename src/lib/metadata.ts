@@ -15,6 +15,10 @@ export function buildPageMetadata({
 }: BuildMetadataArgs): Metadata {
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
+  const basePath =
+    process.env.GITHUB_PAGES === "true"
+      ? "/green-beginning"
+      : process.env.NEXT_PUBLIC_BASE_PATH?.trim() || "";
   const fullTitle =
     path === "/" ? title : `${title} | Green Beginning`;
 
@@ -47,7 +51,7 @@ export function buildPageMetadata({
       locale: "en_IN",
       images: [
         {
-          url: "/images/hero-sapling.jpg",
+          url: `${basePath}/images/hero-sapling.jpg`,
           width: 1200,
           height: 800,
           alt: "Green Beginning — A Greener Beginning for Every New Life",
@@ -58,7 +62,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/images/hero-sapling.jpg"],
+      images: [`${basePath}/images/hero-sapling.jpg`],
     },
   };
 }

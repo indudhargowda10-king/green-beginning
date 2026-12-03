@@ -12,6 +12,14 @@ export const metadata = buildPageMetadata({
   noIndex: true,
 });
 
+export function generateStaticParams() {
+  return [
+    { code: "SAMPLE-GROWTH" },
+    { code: "SAMPLE-PLANTED" },
+    { code: "SAMPLE-AWAITING" },
+  ];
+}
+
 interface PassportCodePageProps {
   params: Promise<{ code: string }>;
 }

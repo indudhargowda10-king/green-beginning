@@ -12,14 +12,8 @@ export const metadata = buildPageMetadata({
   noIndex: true,
 });
 
-interface PassportPageProps {
-  searchParams: Promise<{ code?: string }>;
-}
-
-export default async function PassportPage({ searchParams }: PassportPageProps) {
+export default function PassportPage() {
   const config = getServerSiteConfig();
-  const params = await searchParams;
-  const initialCode = typeof params.code === "string" ? params.code : "";
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -49,7 +43,6 @@ export default async function PassportPage({ searchParams }: PassportPageProps) 
         <PassportClient
           isBackendConfigured={config.isPassportBackendConfigured}
           showSampleData={config.showSampleData}
-          initialCode={initialCode}
         />
       </div>
     </div>
