@@ -20,6 +20,13 @@ import {
   validateHospitalEnquiry,
   validatePassportCode,
 } from "../src/lib/validation.ts";
+import {
+  calculatePointsBalance,
+  calculatePointsForOrder,
+  generateMembershipId,
+  resolveClubTier,
+  validateClubRegistration,
+} from "../src/lib/baby-club.ts";
 
 describe("Approval & publishing gates", () => {
   it("keeps unapproved medical instructions unpublished in Parents Guide", () => {
@@ -169,5 +176,42 @@ describe("Passport and form validation", () => {
       emailOrPhone: "+91 821 255 0000",
     });
     assert.equal(valid.valid, true);
+  });
+});
+
+describe("Nappee Baby Club loyalty & membership logic", () => {
+  it("validates registration inputs and generates formatted membership IDs", () => {
+    const invalid = validateClubRegistration({
+      parentName: "",
+      preferredSize: "",
+    });
+    assert.equal(invalid.valid, false);
+    assert.ok(invalid.errors.parentName);
+    assert.ok(invalid.errors.preferredSize);
+
+    const valid = validateClubRegistration({
+      parentName: "Ananya",
+      preferredSize: "Newborn (NB)",
+    });
+    assert.equal(valid.valid, true);
+
+    const memberId = generateMembershipId("Ananya");
+    assert.match(memberId, /^NBC-MYS-ANA-\d{4}$/);
+  });
+
+  it("calculates ledger balance, order points, and member tiers accurately", () => {
+    assert.equal(calculatePointsForOrder(780), 78);
+    assert.equal(calculatePointsForOrder(-50), 0);
+
+    const balance = calculatePointsBalance([
+      { id: "1", date: "2026-11-01", type: "bonus", pointsDelta: 50, title: "Bonus" },
+      { id: "2", date: "2026-11-02", type: "earn", pointsDelta: 78, title: "Order" },
+      { id: "3", date: "2026-11-03", type: "redeem", pointsDelta: -30, title: "Redeem" },
+    ]);
+    assert.equal(balance, 98);
+
+    assert.equal(resolveClubTier(1), "Welcome Member");
+    assert.equal(resolveClubTier(2), "Growing Member");
+    assert.equal(resolveClubTier(5), "Champion Member");
   });
 });

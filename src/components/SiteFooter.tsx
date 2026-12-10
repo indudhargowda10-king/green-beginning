@@ -57,6 +57,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/baby-club"
+                  className="inline-flex min-h-[36px] items-center text-sm text-sage-light transition-colors hover:text-white hover:underline"
+                >
+                  Nappee Baby Club (Prototype)
+                </Link>
+              </li>
             </ul>
           </div>
 

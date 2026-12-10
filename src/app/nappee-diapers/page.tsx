@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Package, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Package, Sparkles } from "lucide-react";
 import { NAPPEE_PRODUCT_INFO } from "@/data/nappee-product";
 import { getServerSiteConfig, withBasePath } from "@/lib/config";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -148,6 +148,37 @@ export default function NappeeDiapersPage() {
           Nappee Trial Feedback
         </h2>
         <NappeeFeedbackForm isConfigured={config.isFeedbackConfigured} />
+      </section>
+
+      {/* Nappee Baby Club Prototype Link */}
+      <section
+        aria-labelledby="baby-club-promo-heading"
+        className="mt-10 flex flex-col justify-between gap-5 rounded-3xl border border-sage-border bg-forest p-6 text-ivory shadow-xs sm:flex-row sm:items-center sm:p-8"
+      >
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-ivory/15 px-3 py-1 text-xs font-semibold text-sage-light">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Loyalty &amp; Membership Prototype</span>
+          </span>
+          <h2
+            id="baby-club-promo-heading"
+            className="font-editorial text-2xl font-semibold !text-ivory sm:text-3xl"
+          >
+            Explore Nappee Baby Club
+          </h2>
+          <p className="max-w-xl text-sm text-ivory/85">
+            Preview the interactive Digital Membership Card, Loyalty Points
+            ledger, Welcome &amp; Birthday offers, 1-tap reordering, and Green
+            Beginning integration.
+          </p>
+        </div>
+        <Link
+          href="/baby-club"
+          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-ivory px-6 py-3 text-sm font-semibold text-forest transition-colors hover:bg-ivory-warm"
+        >
+          <span>Open Baby Club</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </section>
     </div>
   );
