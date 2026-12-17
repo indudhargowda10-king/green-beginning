@@ -13,6 +13,34 @@ export type ValidationResult<T> =
   | { valid: true; data: T }
   | { valid: false; errors: Record<string, string> };
 
+/**
+ * Sanitizes and validates a hospital-issued Green Baby Passport access code.
+ * Rejects URLs, emails, spaces, or overly short/long tokens so PII is never embedded.
+ */
+export function validatePassportCode(rawCode: string): {
+  valid: boolean;
+  normalized: string;
+  error?: string;
+} {
+  const normalized = rawCode.trim().toUpperCase();
+  if (!normalized) {
+    return {
+      valid: false,
+      normalized,
+      error: "Please enter the access code printed on your hospital card.",
+    };
+  }
+  if (!/^[A-Z0-9-]{6,24}$/.test(normalized)) {
+    return {
+      valid: false,
+      normalized,
+      error:
+        "Access codes use 6–24 letters, numbers or hyphens (for example, GB-MYS-2026-0142).",
+    };
+  }
+  return { valid: true, normalized };
+}
+
 export function validateHospitalEnquiry(
   input: HospitalEnquiryInput
 ): ValidationResult<HospitalEnquiryInput> {

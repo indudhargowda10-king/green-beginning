@@ -6,6 +6,7 @@ import {
   Hospital,
   MapPin,
   Phone,
+  ShieldCheck,
   Sprout,
   Trees,
 } from "lucide-react";
@@ -66,21 +67,29 @@ export default function HomePage() {
                 One Birth. One Tree. Two Lives. One Beautiful Beginning.
               </p>
 
-              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+                <Link
+                  href="/passport"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-forest px-7 py-3.5 text-base font-semibold text-ivory shadow-sm transition-colors hover:bg-forest-dark"
+                >
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                  <span>Find Your Baby’s Tree</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+
                 <Link
                   href="/hospitals"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-forest px-7 py-3.5 text-base font-semibold text-ivory shadow-sm transition-colors hover:bg-forest-dark"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-forest/25 bg-white px-6 py-3.5 text-base font-semibold text-forest transition-colors hover:border-forest hover:bg-ivory-warm"
                 >
                   <Hospital className="h-5 w-5" aria-hidden="true" />
                   <span>Find a Participating Hospital</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
 
                 <a
                   href="#discover-initiative"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-forest/25 bg-white px-6 py-3.5 text-base font-semibold text-forest transition-colors hover:border-forest hover:bg-ivory-warm"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-sm font-semibold text-forest underline-offset-4 hover:underline"
                 >
-                  <Sprout className="h-5 w-5" aria-hidden="true" />
+                  <Sprout className="h-4 w-4" aria-hidden="true" />
                   <span>Discover Our Initiative</span>
                 </a>
               </div>
@@ -113,10 +122,10 @@ export default function HomePage() {
                     One Birth. One Tree. Two Lives.
                   </span>
                   <Link
-                    href="/tree-journey"
+                    href="/passport"
                     className="shrink-0 font-semibold text-forest underline-offset-4 hover:underline"
                   >
-                    Our growing trees →
+                    Open Green Baby Passport →
                   </Link>
                 </div>
               </div>
@@ -182,6 +191,40 @@ export default function HomePage() {
 
       {/* 3. HOW DOES IT WORK? */}
       <SeedToSaplingJourney />
+
+      {/* MAIN FEATURE: GREEN BABY PASSPORT */}
+      <section
+        aria-labelledby="passport-spotlight-heading"
+        className="bg-forest py-14 text-ivory sm:py-16"
+      >
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="inline-flex items-center gap-2 rounded-full bg-ivory/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-sage-light">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Main Feature · Green Baby Passport</span>
+            </span>
+            <h2
+              id="passport-spotlight-heading"
+              className="font-editorial text-3xl font-semibold !text-ivory sm:text-4xl"
+            >
+              Follow Your Baby’s Living Tree
+            </h2>
+            <p className="text-base leading-relaxed text-ivory/85">
+              Enter the private access code issued by your participating
+              hospital to view your baby’s Tree ID, species, planting date,
+              general area and growth photo timeline.
+            </p>
+          </div>
+          <Link
+            href="/passport"
+            className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-ivory px-7 py-3.5 text-base font-semibold text-forest shadow-sm transition-colors hover:bg-ivory-warm"
+          >
+            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            <span>Open Green Baby Passport</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
       {/* 4. FIND YOUR PARTICIPATING HOSPITAL */}
       <section

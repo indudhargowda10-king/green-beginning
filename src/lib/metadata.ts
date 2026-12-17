@@ -4,12 +4,14 @@ interface BuildMetadataArgs {
   title: string;
   description: string;
   path: string;
+  noIndex?: boolean;
 }
 
 export function buildPageMetadata({
   title,
   description,
   path,
+  noIndex = false,
 }: BuildMetadataArgs): Metadata {
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
@@ -24,11 +26,22 @@ export function buildPageMetadata({
     title: fullTitle,
     description,
     metadataBase: new URL(siteUrl),
-    alternates: { canonical: path },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    alternates: noIndex ? undefined : { canonical: path },
+    robots: noIndex
+      ? {
+          index: false,
+          follow: false,
+          nocache: true,
+          googleBot: {
+            index: false,
+            follow: false,
+            noimageindex: true,
+          },
+        }
+      : {
+          index: true,
+          follow: true,
+        },
     openGraph: {
       title: fullTitle,
       description,

@@ -1,4 +1,5 @@
 export interface SiteIntegrationStatus {
+  isPassportBackendConfigured: boolean;
   isHospitalEnquiryConfigured: boolean;
   whatsappNumber: string;
   whatsappUrl: string;
@@ -45,6 +46,9 @@ export function getServerSiteConfig(): SiteIntegrationStatus {
   );
 
   return {
+    isPassportBackendConfigured: Boolean(
+      process.env.PASSPORT_API_URL && process.env.PASSPORT_API_URL.trim().length > 0
+    ),
     isHospitalEnquiryConfigured: Boolean(
       process.env.HOSPITAL_ENQUIRY_WEBHOOK_URL &&
         process.env.HOSPITAL_ENQUIRY_WEBHOOK_URL.trim().length > 0

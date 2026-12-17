@@ -5,8 +5,9 @@
 A focused, mobile-first Next.js, TypeScript and Tailwind CSS website built around three core pillars:
 
 1. **The Story** (`/`) — Why we celebrate a baby’s birth with a tree.
-2. **Participating Hospitals** (`/hospitals`) — Approved hospital directory, parent WhatsApp question link, and a simple **Partner With Us** enquiry form.
-3. **Our Growing Trees** (`/tree-journey`) — Verified photographs and care updates showing saplings growing.
+2. **Green Baby Passport** (`/passport`) — Main feature: private hospital-issued tree lookup (`noindex`), status states, and sample preview until backend is connected.
+3. **Participating Hospitals** (`/hospitals`) — Approved hospital directory, parent WhatsApp question link, and a simple **Partner With Us** enquiry form.
+4. **Our Growing Trees** (`/tree-journey`) — Verified photographs and care updates showing saplings growing.
 
 ---
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Hospital, Sprout, Trees, Handshake } from "lucide-react";
+import { BookOpen, Hospital, ShieldCheck, Sprout, Trees } from "lucide-react";
 import { MAIN_NAV_ITEMS } from "@/data/navigation";
 
 export function SiteHeader() {
@@ -41,10 +41,10 @@ export function SiteHeader() {
             </div>
           </Link>
 
-          {/* Focused 3-Pillar Desktop Navigation */}
+          {/* Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-2 md:flex"
+            className="hidden items-center gap-1 lg:flex"
           >
             {MAIN_NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
@@ -53,7 +53,7 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                     active
                       ? "bg-sage-light text-forest font-semibold"
                       : "text-earth hover:bg-ivory-warm hover:text-forest"
@@ -65,12 +65,13 @@ export function SiteHeader() {
             })}
           </nav>
 
+          {/* Prominent Main Feature CTA */}
           <Link
-            href="/hospitals#partner-with-us"
+            href="/passport"
             className="hidden min-h-[44px] items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-ivory shadow-sm transition-colors hover:bg-forest-dark sm:inline-flex"
           >
-            <Handshake className="h-4 w-4" aria-hidden="true" />
-            <span>Partner With Us</span>
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            <span>Find Your Baby’s Tree</span>
           </Link>
         </div>
       </header>
@@ -86,7 +87,7 @@ export function SiteHeader() {
             aria-current={isActive("/") ? "page" : undefined}
             className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-[11px] font-medium ${
               isActive("/")
-                ? "bg-forest font-semibold text-ivory"
+                ? "bg-sage-light font-semibold text-forest"
                 : "text-earth"
             }`}
           >
@@ -94,11 +95,23 @@ export function SiteHeader() {
             <span>The Story</span>
           </Link>
           <Link
+            href="/passport"
+            aria-current={isActive("/passport") ? "page" : undefined}
+            className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-[11px] font-semibold ${
+              isActive("/passport")
+                ? "bg-forest text-ivory"
+                : "text-forest"
+            }`}
+          >
+            <ShieldCheck className="mb-0.5 h-4 w-4" aria-hidden="true" />
+            <span>Passport</span>
+          </Link>
+          <Link
             href="/hospitals"
             aria-current={isActive("/hospitals") ? "page" : undefined}
             className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-[11px] font-medium ${
               isActive("/hospitals")
-                ? "bg-forest font-semibold text-ivory"
+                ? "bg-sage-light font-semibold text-forest"
                 : "text-earth"
             }`}
           >
@@ -110,19 +123,12 @@ export function SiteHeader() {
             aria-current={isActive("/tree-journey") ? "page" : undefined}
             className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl text-[11px] font-medium ${
               isActive("/tree-journey")
-                ? "bg-forest font-semibold text-ivory"
+                ? "bg-sage-light font-semibold text-forest"
                 : "text-earth"
             }`}
           >
             <Trees className="mb-0.5 h-4 w-4" aria-hidden="true" />
             <span>Trees</span>
-          </Link>
-          <Link
-            href="/hospitals#partner-with-us"
-            className="flex min-h-[48px] flex-col items-center justify-center rounded-xl text-[11px] font-semibold text-forest"
-          >
-            <Handshake className="mb-0.5 h-4 w-4" aria-hidden="true" />
-            <span>Partner</span>
           </Link>
         </div>
       </nav>

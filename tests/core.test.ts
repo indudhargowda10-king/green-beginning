@@ -15,6 +15,7 @@ import {
   filterHospitals,
   filterTreeUpdates,
   validateHospitalEnquiry,
+  validatePassportCode,
 } from "../src/lib/validation.ts";
 
 describe("Verified publishing gates", () => {
@@ -144,6 +145,16 @@ describe("Search, filtering and WhatsApp helper", () => {
       buildWhatsAppUrl("+91 90606 05564", "Hello"),
       "https://wa.me/919060605564?text=Hello"
     );
+  });
+
+  it("validates and normalizes Green Baby Passport codes without PII", () => {
+    assert.equal(validatePassportCode("").valid, false);
+    assert.equal(validatePassportCode("abc").valid, false);
+    assert.equal(validatePassportCode("baby name@test").valid, false);
+
+    const ok = validatePassportCode("  gb-mys-2026-0142 ");
+    assert.equal(ok.valid, true);
+    assert.equal(ok.normalized, "GB-MYS-2026-0142");
   });
 
   it("validates hospital partner enquiry required fields", () => {
