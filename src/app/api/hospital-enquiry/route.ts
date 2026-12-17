@@ -20,11 +20,10 @@ export async function POST(request: NextRequest) {
 
   const validation = validateHospitalEnquiry({
     hospitalName: body.hospitalName || "",
-    locality: body.locality || "",
-    contactPerson: body.contactPerson || "",
-    emailOrPhone: body.emailOrPhone || "",
-    monthlyBirthsEstimate: body.monthlyBirthsEstimate,
-    notes: body.notes,
+    address: body.address || "",
+    coordinator: body.coordinator || "",
+    phone: body.phone || "",
+    email: body.email || "",
   });
 
   if (!validation.valid) {
@@ -43,7 +42,7 @@ export async function POST(request: NextRequest) {
         accepted: false,
         configured: false,
         error:
-          "Hospital partnership enquiries are in preview mode until a submission destination is configured.",
+          "Hospital partnership submission endpoint is not configured yet.",
       },
       { status: 503 }
     );

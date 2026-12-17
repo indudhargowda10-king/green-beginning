@@ -2,23 +2,16 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  Baby,
-  BookOpen,
   Globe,
   Hospital,
   MapPin,
   Phone,
-  Recycle,
-  ShieldCheck,
-  Sparkles,
   Sprout,
   Trees,
 } from "lucide-react";
-import { ALL_SEVEN_PAGES, type PageRouteItem } from "@/data/navigation";
 import { getPublishedHospitals } from "@/data/hospitals";
 import { getServerSiteConfig, withBasePath } from "@/lib/config";
 import { buildPageMetadata } from "@/lib/metadata";
-import { NappeeLogo } from "@/components/NappeeLogo";
 import { ParisaraLogo } from "@/components/ParisaraLogo";
 import { SeedToSaplingJourney } from "@/components/SeedToSaplingJourney";
 
@@ -29,29 +22,18 @@ export const metadata = buildPageMetadata({
   path: "/",
 });
 
-const ICON_MAP: Record<PageRouteItem["iconName"], typeof BookOpen> = {
-  "book-open": BookOpen,
-  baby: Baby,
-  recycle: Recycle,
-  "shield-check": ShieldCheck,
-  trees: Trees,
-  sparkles: Sparkles,
-  hospital: Hospital,
-};
-
 export default function HomePage() {
   const config = getServerSiteConfig();
   const publishedHospitals = getPublishedHospitals({
-    includeSample: config.showSampleData,
+    includeSample: false,
   });
 
   return (
     <>
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION — THE STORY */}
       <section className="relative overflow-hidden bg-ivory pt-8 pb-14 sm:pt-12 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* Editorial Copy Column */}
             <div className="space-y-5 lg:col-span-6">
               <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-sage-border bg-sage-light/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-forest">
                 <span>GREEN BEGINNING</span>
@@ -84,7 +66,6 @@ export default function HomePage() {
                 One Birth. One Tree. Two Lives. One Beautiful Beginning.
               </p>
 
-              {/* Primary & Secondary Actions */}
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
                 <Link
                   href="/hospitals"
@@ -104,29 +85,23 @@ export default function HomePage() {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="pt-2">
                 <ParisaraLogo
                   size="sm"
                   showAttribution
                   attributionTone="dark"
                   logoPath={config.parisaraLogoPath}
                 />
-                <NappeeLogo
-                  size="sm"
-                  showAttribution
-                  attributionTone="dark"
-                  logoPath={config.nappeeLogoPath}
-                />
               </div>
             </div>
 
-            {/* Natural Editorial Photography Column */}
+            {/* 5th Pic: Warm Parents & Newborn Planting a Sapling Together */}
             <div className="lg:col-span-6">
               <div className="relative overflow-hidden rounded-[2rem] border border-sage-border bg-ivory-warm shadow-md">
                 <div className="relative aspect-[4/3] w-full sm:aspect-[5/4]">
                   <Image
-                    src={withBasePath("/images/hero-sapling.jpg")}
-                    alt="Gentle hands cupping rich dark soil around a newly planted young green sapling in morning sunlight"
+                    src={withBasePath("/images/family-planting-hero.jpg")}
+                    alt="Smiling mother holding her sleeping newborn while she and the father gently plant a young green sapling in sunlit soil"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -138,10 +113,10 @@ export default function HomePage() {
                     One Birth. One Tree. Two Lives.
                   </span>
                   <Link
-                    href="/passport"
+                    href="/tree-journey"
                     className="shrink-0 font-semibold text-forest underline-offset-4 hover:underline"
                   >
-                    Find Your Baby’s Tree →
+                    Our growing trees →
                   </Link>
                 </div>
               </div>
@@ -205,7 +180,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. HOW DOES IT WORK? (with Scroll-Driven Seed-to-Sapling Animation) */}
+      {/* 3. HOW DOES IT WORK? */}
       <SeedToSaplingJourney />
 
       {/* 4. FIND YOUR PARTICIPATING HOSPITAL */}
@@ -234,7 +209,7 @@ export default function HomePage() {
               href="/hospitals"
               className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-full border border-forest/25 bg-white px-5 py-2.5 text-sm font-semibold text-forest hover:bg-ivory-warm"
             >
-              <span>Search Participating Hospitals</span>
+              <span>View Participating Hospitals</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -289,14 +264,14 @@ export default function HomePage() {
                 ))}
               </div>
             ) : (
-              <div className="mt-4 rounded-2xl border border-dashed border-sage-border bg-ivory/60 p-6 text-center sm:p-8">
+              <div className="mt-4 rounded-2xl border border-dashed border-sage-border bg-ivory/60 p-6 sm:p-7">
                 <p className="font-semibold text-forest">
-                  Approved participating hospital listings will appear here once
-                  onboarded.
+                  Hospital Name · Locality, Mysuru, Karnataka
                 </p>
-                <p className="mt-1.5 text-sm text-earth">
-                  Hospital names, addresses, contact numbers and websites are
-                  published after formal confirmation with each hospital.
+                <p className="mt-1 text-sm text-earth">
+                  Example layout – verified participating hospital names,
+                  addresses, phone numbers and websites will appear here once
+                  onboarded.
                 </p>
               </div>
             )}
@@ -304,7 +279,7 @@ export default function HomePage() {
             <p className="mt-5 text-sm font-medium text-forest">
               Not listed?{" "}
               <Link
-                href="/hospitals#partner-heading"
+                href="/hospitals#partner-with-us"
                 className="underline underline-offset-4 hover:text-forest-dark"
               >
                 Ask your hospital about joining Green Beginning.
@@ -314,7 +289,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. EVERY TREE HAS A STORY */}
+      {/* 5. EVERY TREE HAS A STORY — OUR GROWING TREES */}
       <section
         aria-labelledby="tree-story-heading"
         className="border-y border-sage-border/70 bg-ivory-warm/70 py-14 sm:py-20"
@@ -368,7 +343,7 @@ export default function HomePage() {
 
       {/* 6. FOR HOSPITALS & 7. ABOUT THE INITIATIVE */}
       <section className="bg-ivory py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* FOR HOSPITALS */}
             <div className="flex flex-col justify-between rounded-[2rem] border border-sage-border bg-white p-7 shadow-xs sm:p-10">
@@ -391,7 +366,7 @@ export default function HomePage() {
               </div>
               <div className="pt-6">
                 <Link
-                  href="/hospitals#partner-heading"
+                  href="/hospitals#partner-with-us"
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-forest px-7 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-forest-dark sm:text-base"
                 >
                   <span>Partner With Us</span>
@@ -439,56 +414,6 @@ export default function HomePage() {
                   An initiative by Parisara Samrakshana Foundation.
                 </p>
               </div>
-            </div>
-          </div>
-
-          {/* All 7 Dedicated Resources Access Grid */}
-          <div aria-labelledby="explore-pages-heading" className="pt-4">
-            <div className="max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-wider text-sage">
-                Family &amp; Hospital Resources
-              </span>
-              <h2
-                id="explore-pages-heading"
-                className="font-editorial mt-1.5 text-2xl font-semibold text-forest sm:text-3xl"
-              >
-                Explore All Green Beginning Pages
-              </h2>
-            </div>
-
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {ALL_SEVEN_PAGES.map((page) => {
-                const Icon = ICON_MAP[page.iconName];
-                return (
-                  <Link
-                    key={page.id}
-                    href={page.href}
-                    className={`group flex flex-col justify-between rounded-3xl border p-5 transition-all ${
-                      page.featured
-                        ? "border-forest/30 bg-sage-light/60 hover:border-forest"
-                        : "border-sage-border bg-white hover:border-forest/40 hover:bg-ivory-warm/50"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest text-ivory">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <ArrowRight
-                        className="h-4 w-4 text-earth transition-transform group-hover:translate-x-1 group-hover:text-forest"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="mt-4">
-                      <h3 className="font-editorial text-lg font-semibold text-forest">
-                        {page.title}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-earth">
-                        {page.description}
-                      </p>
-                    </div>
-                  </Link>
-                );
-              })}
             </div>
           </div>
         </div>

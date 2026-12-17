@@ -4,14 +4,12 @@ interface BuildMetadataArgs {
   title: string;
   description: string;
   path: string;
-  noIndex?: boolean;
 }
 
 export function buildPageMetadata({
   title,
   description,
   path,
-  noIndex = false,
 }: BuildMetadataArgs): Metadata {
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
@@ -26,35 +24,24 @@ export function buildPageMetadata({
     title: fullTitle,
     description,
     metadataBase: new URL(siteUrl),
-    alternates: noIndex ? undefined : { canonical: path },
-    robots: noIndex
-      ? {
-          index: false,
-          follow: false,
-          nocache: true,
-          googleBot: {
-            index: false,
-            follow: false,
-            noimageindex: true,
-          },
-        }
-      : {
-          index: true,
-          follow: true,
-        },
+    alternates: { canonical: path },
+    robots: {
+      index: true,
+      follow: true,
+    },
     openGraph: {
       title: fullTitle,
       description,
       url: path,
-      siteName: "Green Beginning — Powered by Nappee Mysuru",
+      siteName: "Green Beginning — Parisara Samrakshana Foundation",
       type: "website",
       locale: "en_IN",
       images: [
         {
-          url: `${basePath}/images/hero-sapling.jpg`,
+          url: `${basePath}/images/family-planting-hero.jpg`,
           width: 1200,
           height: 800,
-          alt: "Green Beginning — A Greener Beginning for Every New Life",
+          alt: "Parents holding their newborn baby while planting a tree sapling — Green Beginning",
         },
       ],
     },
@@ -62,7 +49,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [`${basePath}/images/hero-sapling.jpg`],
+      images: [`${basePath}/images/family-planting-hero.jpg`],
     },
   };
 }

@@ -12,11 +12,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Green Beginning — A Greener Beginning for Every New Life",
+    default: "Green Beginning — By Parisara Samrakshana Foundation",
     template: "%s | Green Beginning",
   },
   description:
-    "For every baby born at a participating hospital, Green Beginning plants a tree in their honour. Powered by Nappee Mysuru.",
+    "Two lives begin. One beautiful day. A greener tomorrow. An initiative by Parisara Samrakshana Foundation.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000"
   ),

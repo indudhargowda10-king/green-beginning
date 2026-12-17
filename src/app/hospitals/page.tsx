@@ -6,39 +6,38 @@ import { buildPageMetadata } from "@/lib/metadata";
 import { HospitalsClient } from "@/components/HospitalsClient";
 
 export const metadata = buildPageMetadata({
-  title: "Listed Hospitals",
+  title: "Participating Hospitals",
   description:
-    "Search participating hospitals by name or locality, view directions and contact details, or partner with Green Beginning.",
+    "A new beginning starts at these hospitals. Check participating hospitals, ask questions on WhatsApp, or partner with Green Beginning.",
   path: "/hospitals",
 });
 
 export default function HospitalsPage() {
   const config = getServerSiteConfig();
   const hospitals = getPublishedHospitals({
-    includeSample: config.showSampleData,
+    includeSample: false,
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <Link
         href="/"
         className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-forest hover:underline"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        <span>Back to Home</span>
+        <span>Back to The Story</span>
       </Link>
 
       <header className="mt-5 space-y-3">
         <div className="inline-flex items-center gap-2 rounded-full bg-sage-light px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-forest">
           <Hospital className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Hospital Network</span>
+          <span>Green Beginning</span>
         </div>
         <h1 className="font-editorial text-3xl font-semibold tracking-tight text-forest sm:text-5xl">
           Participating Hospitals
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-earth sm:text-lg">
-          Find hospitals participating in Green Beginning by name or locality,
-          or reach out to bring the initiative to your maternity centre.
+          A new beginning starts at these hospitals.
         </p>
       </header>
 
@@ -46,6 +45,8 @@ export default function HospitalsPage() {
         <HospitalsClient
           hospitals={hospitals}
           isEnquiryConfigured={config.isHospitalEnquiryConfigured}
+          whatsappUrl={config.whatsappUrl}
+          contactEmail={config.contactEmail}
         />
       </div>
     </div>

@@ -1,12 +1,11 @@
 export interface SiteIntegrationStatus {
-  showSampleData: boolean;
-  isPassportBackendConfigured: boolean;
-  isFeedbackConfigured: boolean;
   isHospitalEnquiryConfigured: boolean;
+  whatsappNumber: string;
+  whatsappUrl: string;
+  contactEmail: string;
   contactUrl: string;
   privacyUrl: string;
   siteUrl: string;
-  nappeeLogoPath: string;
   parisaraLogoPath: string;
 }
 
@@ -27,44 +26,35 @@ export function withBasePath(assetPath: string): string {
   return `${basePath}${normalized}`;
 }
 
-/**
- * Server-safe configuration flags.
- * Live endpoints default to unconfigured so preview deployments never fabricate
- * live form submissions or hospital passport lookups.
- */
+export function buildWhatsAppUrl(rawNumber: string, message: string): string {
+  const digits = rawNumber.replace(/[^0-9]/g, "");
+  if (!digits) return "";
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
 export function getServerSiteConfig(): SiteIntegrationStatus {
-  const isProduction = process.env.NODE_ENV === "production";
-  const envSampleFlag = process.env.NEXT_PUBLIC_SHOW_SAMPLE_DATA;
-
-  const showSampleData =
-    envSampleFlag === "true"
-      ? true
-      : envSampleFlag === "false"
-        ? false
-        : !isProduction;
-
   const basePath =
     process.env.GITHUB_PAGES === "true"
       ? "/green-beginning"
       : process.env.NEXT_PUBLIC_BASE_PATH?.trim() || "";
 
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "";
+  const whatsappUrl = buildWhatsAppUrl(
+    whatsappNumber,
+    "Hello Parisara Samrakshana Foundation, I have a question about the Green Beginning initiative."
+  );
+
   return {
-    showSampleData,
-    isPassportBackendConfigured: Boolean(
-      process.env.PASSPORT_API_URL && process.env.PASSPORT_API_URL.trim().length > 0
-    ),
-    isFeedbackConfigured: Boolean(
-      process.env.FEEDBACK_WEBHOOK_URL &&
-        process.env.FEEDBACK_WEBHOOK_URL.trim().length > 0
-    ),
     isHospitalEnquiryConfigured: Boolean(
       process.env.HOSPITAL_ENQUIRY_WEBHOOK_URL &&
         process.env.HOSPITAL_ENQUIRY_WEBHOOK_URL.trim().length > 0
     ),
+    whatsappNumber,
+    whatsappUrl,
+    contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
     contactUrl: process.env.NEXT_PUBLIC_CONTACT_URL?.trim() || "",
     privacyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL?.trim() || "",
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
-    nappeeLogoPath: `${basePath}/images/nappee-logo.jpg`,
     parisaraLogoPath: `${basePath}/images/parisara-logo.jpg`,
   };
 }

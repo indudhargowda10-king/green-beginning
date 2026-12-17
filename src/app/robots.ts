@@ -10,16 +10,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: [
-          "/",
-          "/parents-guide",
-          "/baby-care",
-          "/safe-disposal",
-          "/tree-journey",
-          "/nappee-diapers",
-          "/hospitals",
-        ],
-        disallow: ["/passport", "/passport/", "/api/"],
+        allow: ["/", "/hospitals", "/tree-journey"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
