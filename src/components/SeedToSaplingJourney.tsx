@@ -6,23 +6,23 @@ import { Baby, Sprout, Camera } from "lucide-react";
 const JOURNEY_STEPS = [
   {
     step: 1,
-    title: "Baby Welcomed",
+    title: "01. A Baby Is Born",
     description:
-      "At a participating hospital, families receive a welcome card and private Green Baby Passport access code.",
+      "A new little life enters the world at one of our participating hospitals.",
     icon: Baby,
   },
   {
     step: 2,
-    title: "Tree Planted",
+    title: "02. A Tree Is Planted",
     description:
-      "A native sapling is planted in a dedicated community green zone in honour of the new life.",
+      "To celebrate the baby’s arrival, we plant a sapling on the same day.",
     icon: Sprout,
   },
   {
     step: 3,
-    title: "Growth Updates Shared",
+    title: "03. A Memory That Grows",
     description:
-      "As the sapling takes root, verified care notes and seasonal photos are added to your baby’s private passport.",
+      "The tree becomes a living memory of your baby’s birthday, growing alongside the beautiful journey of your child.",
     icon: Camera,
   },
 ];
@@ -90,16 +90,16 @@ export function SeedToSaplingJourney() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-sage-border bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-forest">
-            Three Simple Steps
+            How Does It Work?
           </span>
           <h2
             id="journey-heading"
             className="font-editorial mt-4 text-3xl font-semibold tracking-tight text-forest sm:text-4xl"
           >
-            Your Baby’s Green Journey
+            How Does It Work?
           </h2>
           <p className="mt-3 text-base font-medium text-earth sm:text-lg">
-            Celebrate a birth. Grow a tree. Protect a future.
+            One Birth. One Tree. Two Lives. One Beautiful Beginning.
           </p>
         </div>
 

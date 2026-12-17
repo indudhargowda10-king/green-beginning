@@ -4,6 +4,7 @@ export interface HospitalListing {
   locality: string;
   address: string;
   phone?: string;
+  websiteUrl?: string;
   directionsUrl?: string;
   participationInfo?: string;
   logoUrl?: string;
