@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ALL_SEVEN_PAGES } from "@/data/navigation";
 import { getServerSiteConfig } from "@/lib/config";
 import { NappeeLogo } from "@/components/NappeeLogo";
+import { ParisaraLogo } from "@/components/ParisaraLogo";
 
 export function SiteFooter() {
   const config = getServerSiteConfig();
@@ -24,7 +25,13 @@ export function SiteFooter() {
               planting a tree in their honour—supporting families with trusted
               resources and transparent growth updates.
             </p>
-            <div className="pt-2">
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
+              <ParisaraLogo
+                size="md"
+                showAttribution
+                attributionTone="light"
+                logoPath={config.parisaraLogoPath}
+              />
               <NappeeLogo
                 size="md"
                 showAttribution

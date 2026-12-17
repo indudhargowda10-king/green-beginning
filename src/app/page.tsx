@@ -19,6 +19,7 @@ import { getPublishedHospitals } from "@/data/hospitals";
 import { getServerSiteConfig, withBasePath } from "@/lib/config";
 import { buildPageMetadata } from "@/lib/metadata";
 import { NappeeLogo } from "@/components/NappeeLogo";
+import { ParisaraLogo } from "@/components/ParisaraLogo";
 import { SeedToSaplingJourney } from "@/components/SeedToSaplingJourney";
 
 export const metadata = buildPageMetadata({
@@ -103,7 +104,13 @@ export default function HomePage() {
                 </a>
               </div>
 
-              <div className="pt-2">
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <ParisaraLogo
+                  size="sm"
+                  showAttribution
+                  attributionTone="dark"
+                  logoPath={config.parisaraLogoPath}
+                />
                 <NappeeLogo
                   size="sm"
                   showAttribution
@@ -396,9 +403,16 @@ export default function HomePage() {
             {/* ABOUT THE INITIATIVE */}
             <div className="flex flex-col justify-between rounded-[2rem] border border-sage-border bg-sage-light/60 p-7 shadow-xs sm:p-10">
               <div className="space-y-4">
-                <span className="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-forest">
-                  About the Initiative
-                </span>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-forest">
+                    About the Initiative
+                  </span>
+                  <ParisaraLogo
+                    size="lg"
+                    showAttribution={false}
+                    logoPath={config.parisaraLogoPath}
+                  />
+                </div>
                 <h2 className="font-editorial text-3xl font-semibold text-forest">
                   An initiative by Parisara Samrakshana Foundation
                 </h2>

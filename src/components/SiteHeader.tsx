@@ -48,7 +48,7 @@ export function SiteHeader() {
                 Green Beginning
               </span>
               <span className="block text-[11px] font-medium tracking-wide text-earth">
-                by Nappee Mysuru
+                Parisara Samrakshana Foundation
               </span>
             </div>
           </Link>

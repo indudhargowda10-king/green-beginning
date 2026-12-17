@@ -7,6 +7,7 @@ export interface SiteIntegrationStatus {
   privacyUrl: string;
   siteUrl: string;
   nappeeLogoPath: string;
+  parisaraLogoPath: string;
 }
 
 export function withBasePath(assetPath: string): string {
@@ -64,5 +65,6 @@ export function getServerSiteConfig(): SiteIntegrationStatus {
     privacyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL?.trim() || "",
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
     nappeeLogoPath: `${basePath}/images/nappee-logo.jpg`,
+    parisaraLogoPath: `${basePath}/images/parisara-logo.jpg`,
   };
 }
